@@ -3,12 +3,690 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>我的主页</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>任明鑫 · Mingxin Ren — 用代码与像素搭东西的前端工程师</title>
+  <meta name="description"
+    content="任明鑫（Mingxin Ren / renmx）的个人主页：在用友 Seeyon 参与 biz-bpm 工作流画布引擎研发；业余折腾微前端、NestJS、AI coding 与 2D 像素风独立游戏《回声小镇》。">
+  <meta name="author" content="Mingxin Ren">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#204967">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="任明鑫 · Mingxin Ren">
+  <meta property="og:description" content="Front-end engineer @ Seeyon · biz-bpm workflow canvas · micro-frontends · AI coding · pixel games">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
 <body>
-  <h1>你好，我是mingxinren</h1>
-  <p>这是我的个人主页。</p>
+  <a class="skip-link" href="#main">
+    <span class="i18n" data-en="Skip to content">跳到正文</span>
+  </a>
+
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <div class="page-wrap">
+    <!-- ============================== Masthead ============================== -->
+    <header class="masthead">
+      <div class="container masthead__inner">
+        <a class="brand" href="#about" aria-label="Mingxin Ren — home">
+          <span class="brand__mark" aria-hidden="true">MR</span>
+          <span>任明鑫 <span class="brand__sub">renmx.github.io</span></span>
+        </a>
+
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"
+          aria-label="Toggle navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+
+        <nav class="nav" id="site-nav" aria-label="Main navigation">
+          <ul>
+            <li><a href="#about" class="i18n" data-en="About">关于</a></li>
+            <li><a href="#news" class="i18n" data-en="News">动态</a></li>
+            <li><a href="#experience" class="i18n" data-en="Experience">经历</a></li>
+            <li><a href="#projects" class="i18n" data-en="Projects">项目</a></li>
+            <li><a href="#toolbox" class="i18n" data-en="Toolbox">工具箱</a></li>
+            <li><a href="#writing" class="i18n" data-en="Writing">写作</a></li>
+            <li><a href="#contact" class="i18n" data-en="Contact">联系</a></li>
+          </ul>
+          <div class="nav-tools">
+            <div class="lang-switch" role="group" aria-label="Language / 语言">
+              <button type="button" data-set-lang="zh" aria-pressed="true" lang="zh-CN">中</button>
+              <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="container">
+
+      <!-- ============================== Hero ============================== -->
+      <section id="about" class="hero" aria-label="Profile">
+        <div class="profile-overview">
+          <div class="eyebrow">Personal Homepage · renmx</div>
+          <h1>
+            <span class="i18n" data-en="Mingxin Ren">任明鑫</span>
+            <span class="latin i18n" data-en="任明鑫">Mingxin Ren</span>
+          </h1>
+
+          <div class="profile-roles">
+            <p class="role">
+              <span class="role__tag i18n" data-en="Now">现在</span>
+              <span data-lang="zh">前端工程师 @ <b>用友 Seeyon</b> · biz-bpm 工作流引擎</span>
+              <span data-lang="en">Front-end engineer at <b>Seeyon</b> · biz-bpm workflow engine</span>
+            </p>
+            <p class="role">
+              <span class="role__tag i18n" data-en="Also">业余</span>
+              <span data-lang="zh">微前端 · AI coding · 2D 像素游戏</span>
+              <span data-lang="en">Micro-frontends · AI coding · 2D pixel games</span>
+            </p>
+          </div>
+
+          <p class="profile-intro">
+            <span data-lang="zh">我是任明鑫（GitHub：<b>renmx</b>），在用友参与 <b>biz-bpm</b> 项目，主攻<b>工作流画布引擎</b>。我喜欢把学到的东西做成能复用的东西——微前端、NestJS、AI coding 工具链，还有用 Cocos Creator 做的 2D 像素风独立游戏《回声小镇》。</span>
+            <span data-lang="en">I'm Mingxin Ren (<b>renmx</b> on GitHub), building the <b>biz-bpm</b> workflow canvas engine at <b>Seeyon</b>. I like turning what I learn into reusable things — micro-frontends, NestJS, AI-coding toolchains, and a 2D pixel-art indie game called <i>Echo Town</i> made with Cocos Creator.</span>
+          </p>
+
+          <nav class="profile-links" aria-label="Contact and social profiles">
+            <a class="social" href="mailto:916586942@qq.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3.5 7 8.5 6.5L20.5 7" />
+              </svg>
+              <span class="i18n" data-en="Email">邮箱</span>
+            </a>
+            <a class="social" href="https://github.com/renmingxin" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.4 5 18.4 5.3 18.4 5.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a class="social" href="https://gitee.com/renmingxin" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16" />
+              </svg>
+              <span>Gitee</span>
+            </a>
+          </nav>
+
+          <blockquote class="quote">
+            <span data-lang="zh">把事做成可复用的流程，而不是每次手工重来。</span>
+            <span data-lang="en">Turn everything into a reusable process — never do it by hand twice.</span>
+            <cite class="i18n" data-en="— how I work">—— 我的工作方式</cite>
+          </blockquote>
+        </div>
+
+        <figure class="portrait">
+          <div class="portrait__frame">
+            <img src="assets/img/avatar.svg" width="512" height="512"
+              alt="Pixel portrait of Mingxin Ren / 任明鑫的像素头像" fetchpriority="high">
+          </div>
+          <figcaption>
+            <b class="i18n" data-en="Jiangyou, Sichuan">四川 · 江油</b>
+            <span data-lang="zh">在用友做 BPM 的前端人</span>
+            <span data-lang="en">Front-end engineer @ Seeyon</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- detailed bio -->
+      <div class="bio-card reveal">
+        <h3 class="i18n" data-en="Detailed profile">详细个人介绍</h3>
+        <p class="bio-sub i18n" data-en="About me · switch 中 / EN in the top bar">关于我 · 右上角可切换 中 / EN</p>
+
+        <div class="bio-body" data-lang="zh">
+          <p>我是任明鑫，四川江油人，现在在用友（Seeyon）参与 <b>biz-bpm</b> 项目。日常和流程画布打交道：画布架构、布局算法、节点-边的数据结构，都是我最近在反复啃的东西，也在把核心代码路径一点点整理成自己的笔记。</p>
+          <p>学习新东西时我偏爱「最小可行产品」：用 Vite + React 18 + TypeScript 搭过模块联邦的微前端 demo，也玩过 qiankun 的 Vue + JSX 混合栈，还用 Verdaccio 6 起过一个不依赖 Docker 的私有 npm 仓库。每个教学项目都按分阶段的 git tag 交付，配理论讲解、验证步骤与 README 排障指南。</p>
+          <p>工作之外，我在用 Cocos Creator 3.8.8 打磨 2D 像素风独立游戏《回声小镇》：走近 NPC，单键触发对话、切换场景与音乐，交互参考星露谷，明确不做种地玩法。也做过一款 HTML5 Canvas 像素叙事 demo《mac 的成名之路》。</p>
+          <p>我长期关注 AI coding 与具身智能的进展，以及它们被工具化、整合进日常工作流的可能。欢迎交流：<a href="mailto:916586942@qq.com">916586942@qq.com</a>。</p>
+        </div>
+
+        <div class="bio-body" data-lang="en">
+          <p>I'm Mingxin Ren, from Jiangyou, Sichuan. I currently work on the <b>biz-bpm</b> project at Seeyon, spending most of my days with the workflow canvas: its architecture, layout algorithms, and node–edge data structures. I'm also slowly turning the core code paths into notes of my own.</p>
+          <p>When learning something new, I prefer a minimum viable product: a Module Federation demo built with Vite + React 18 + TypeScript, a qiankun playground mixing Vue and JSX, and a Docker-free private npm registry powered by Verdaccio 6. Every teaching project ships in staged git tags with theory notes, verification steps, and a README troubleshooting guide.</p>
+          <p>Outside work, I'm polishing <i>Echo Town</i>, a 2D pixel-art indie game built with Cocos Creator 3.8.8: walk up to an NPC and a single key press triggers dialogue, scene changes, and music — Stardew-style interactions, with farming explicitly left out. I also made <i>Mac's Road to Fame</i>, a pixel-art narrative demo on HTML5 Canvas.</p>
+          <p>I keep a close eye on AI coding and embodied intelligence, and on how they can be tooled into everyday workflows. Always happy to chat: <a href="mailto:916586942@qq.com">916586942@qq.com</a>.</p>
+        </div>
+      </div>
+
+      <!-- ============================== News ============================== -->
+      <section id="news" class="section" aria-labelledby="news-title">
+        <div class="section-head reveal">
+          <span class="section-index">01</span>
+          <h2 id="news-title" class="i18n" data-en="News">动态</h2>
+          <span class="section-lede i18n" data-en="Recent updates">最近在忙什么</span>
+        </div>
+
+        <div class="news-box reveal">
+          <ul class="news-list">
+            <li>
+              <time class="news-date" datetime="2026-12">12/2026</time>
+              <p>
+                <span data-lang="zh">重写个人主页：零依赖静态站点，中英双语，托管在 GitHub Pages。<span class="new-dot">NEW</span></span>
+                <span data-lang="en">Rebuilt my homepage: a zero-dependency static site with bilingual copy, hosted on GitHub Pages.<span class="new-dot">NEW</span></span>
+              </p>
+            </li>
+            <li>
+              <time class="news-date" datetime="2026-11">11/2026</time>
+              <p>
+                <span data-lang="zh">微前端三线并行：模块联邦 demo、qiankun 对照实践、无 Docker 的 Verdaccio 6 私有 npm 仓库。</span>
+                <span data-lang="en">Micro-frontends on three tracks: Module Federation demo, a qiankun comparison, and a Docker-free Verdaccio 6 private npm registry.</span>
+              </p>
+            </li>
+            <li>
+              <time class="news-date" datetime="2026">2026</time>
+              <p>
+                <span data-lang="zh">《回声小镇》原型持续更新：Cocos Creator 3.8.8，走近 NPC + 单键触发的星露谷式交互。</span>
+                <span data-lang="en"><i>Echo Town</i> prototype keeps evolving on Cocos Creator 3.8.8 with walk-up-to-NPC, single-key Stardew-style interactions.</span>
+              </p>
+            </li>
+            <li>
+              <time class="news-date" datetime="2026">2026</time>
+              <p>
+                <span data-lang="zh">《mac 的成名之路》像素叙事 demo 完成：HTML5 Canvas，双击 index.html 即可在 file:// 下直接运行。</span>
+                <span data-lang="en"><i>Mac's Road to Fame</i> finished: a pixel-art narrative demo on HTML5 Canvas that runs straight from file:// by double-clicking index.html.</span>
+              </p>
+            </li>
+            <li>
+              <time class="news-date" datetime="2026">2026</time>
+              <p>
+                <span data-lang="zh">ai-login 教学项目推进中：NestJS + React，按分阶段 git tag 契约交付。</span>
+                <span data-lang="en">The ai-login teaching project is in progress: NestJS + React, delivered in staged git tags.</span>
+              </p>
+            </li>
+            <li>
+              <time class="news-date" datetime="2026">2026</time>
+              <p>
+                <span data-lang="zh">每日大类资产研判自动化上线：仅在 A 股交易时段（9:30–15:00）分析股 / 债 / 金 / 海外并推送日报。</span>
+                <span data-lang="en">Daily cross-asset briefing automated: runs only during A-share trading hours (9:30–15:00), covering equities, bonds, gold, and overseas markets.</span>
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================== Experience ============================== -->
+      <section id="experience" class="section" aria-labelledby="experience-title">
+        <div class="section-head reveal">
+          <span class="section-index">02</span>
+          <h2 id="experience-title" class="i18n" data-en="Experience">经历</h2>
+          <span class="section-lede i18n" data-en="Where I've been building things">在哪里做事</span>
+        </div>
+
+        <div class="timeline">
+          <div class="xp reveal">
+            <div class="xp__when">
+              <b class="i18n" data-en="Present">至今</b>
+              <span>Seeyon · biz-bpm</span>
+            </div>
+            <div class="xp__card">
+              <div class="xp__top">
+                <h3 class="xp__org"><span class="i18n" data-en="Seeyon">用友 Seeyon</span></h3>
+                <span class="xp__badge">biz-bpm</span>
+              </div>
+              <p class="xp__role">
+                <span data-lang="zh">前端工程师 · 工作流画布引擎</span>
+                <span data-lang="en">Front-end Engineer · Workflow Canvas Engine</span>
+              </p>
+              <ul class="xp__list">
+                <li>
+                  <span data-lang="zh">参与 biz-bpm 前端研发，聚焦流程画布架构、布局算法与节点-边数据结构。</span>
+                  <span data-lang="en">Front-end development on biz-bpm, focusing on workflow canvas architecture, layout algorithms, and node–edge data structures.</span>
+                </li>
+                <li>
+                  <span data-lang="zh">持续梳理画布引擎的核心代码路径与交互链路，沉淀为可复用的个人技术笔记。</span>
+                  <span data-lang="en">Tracing the canvas engine's core code paths and interaction flow, and distilling them into reusable personal notes.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="xp reveal">
+            <div class="xp__when">
+              <b class="i18n" data-en="Ongoing">持续</b>
+              <span class="i18n" data-en="Side projects">业余项目</span>
+            </div>
+            <div class="xp__card">
+              <div class="xp__top">
+                <h3 class="xp__org i18n" data-en="Independent Builder">独立开发者</h3>
+                <span class="xp__badge i18n" data-en="Learning by MVP">MVP 驱动</span>
+              </div>
+              <p class="xp__role">
+                <span data-lang="zh">把学到的东西做成能跑的小产品</span>
+                <span data-lang="en">Turning what I learn into small things that actually run</span>
+              </p>
+              <ul class="xp__list">
+                <li>
+                  <span data-lang="zh">以 MVP 方式实践微前端、NestJS 全栈与私有 npm 仓库；教学项目统一按分阶段 git tag 契约交付。</span>
+                  <span data-lang="en">Practising micro-frontends, NestJS full-stack, and private npm registries via MVPs; teaching projects ship in staged git tags.</span>
+                </li>
+                <li>
+                  <span data-lang="zh">用 Cocos Creator 与 HTML5 Canvas 做像素风游戏原型，琢磨叙事、场景切换与音乐的配合。</span>
+                  <span data-lang="en">Building pixel-art game prototypes with Cocos Creator and HTML5 Canvas, exploring narrative, scene transitions, and music.</span>
+                </li>
+                <li>
+                  <span data-lang="zh">搭个人自动化工作流：AI coding 工具链、技能复用、每日大类资产研判推送。</span>
+                  <span data-lang="en">Personal automation: AI-coding toolchains, reusable skills, and a daily cross-asset briefing.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== Projects ============================== -->
+      <section id="projects" class="section" aria-labelledby="projects-title">
+        <div class="section-head reveal">
+          <span class="section-index">03</span>
+          <h2 id="projects-title" class="i18n" data-en="Projects">项目</h2>
+          <span class="section-lede i18n" data-en="From micro-frontends to pixel games">从微前端到像素游戏</span>
+        </div>
+
+        <!-- group: micro-frontends -->
+        <div class="group reveal">
+          <div class="group-head">
+            <h3 class="i18n" data-en="Micro-frontends &amp; Tooling">微前端与工程化</h3>
+            <span class="group-count i18n" data-en="3 works">3 项</span>
+            <span class="group-note i18n" data-en="Module Federation · qiankun · Verdaccio">模块联邦 · qiankun · 私有仓库</span>
+          </div>
+          <div class="project-grid project-grid--three">
+            <article class="card">
+              <div class="card__top">
+                <span class="card__cat">Micro Frontend</span>
+                <span class="card__status i18n" data-en="5 stages · git tags">5 阶段 · git tag</span>
+              </div>
+              <h4>Module Federation Demo</h4>
+              <p class="card__meta"><span>Vite</span><span>React 18</span><span>TypeScript</span></p>
+              <p class="tldr">
+                <b>TL;DR</b>
+                <span data-lang="zh">用 Vite + React 18 + TypeScript 搭的模块联邦教学 demo：按 5 个 git tag 分阶段提交，覆盖远程模块暴露、宿主消费与联调验证。</span>
+                <span data-lang="en">A Module Federation teaching demo on Vite + React 18 + TypeScript: five staged git tags covering remote module exposure, host consumption, and integration checks.</span>
+              </p>
+              <div class="chips">
+                <span class="chip">Module Federation</span>
+                <span class="chip">Vite</span>
+                <span class="chip">React 18</span>
+                <span class="chip">TypeScript</span>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card__top">
+                <span class="card__cat">Micro Frontend</span>
+                <span class="card__status i18n" data-en="Comparison study">对照实践</span>
+              </div>
+              <h4>qiankun Demo</h4>
+              <p class="card__meta"><span>qiankun</span><span>Vue</span><span>JSX</span></p>
+              <p class="tldr">
+                <b>TL;DR</b>
+                <span data-lang="zh">与模块联邦并行的对照实践：qiankun 主应用挂载 Vue + JSX 混合子应用，用来比较两套微前端方案的接入成本与隔离方式。</span>
+                <span data-lang="en">A side-by-side comparison: a qiankun host mounting Vue + JSX micro-apps, used to compare integration cost and isolation between the two approaches.</span>
+              </p>
+              <div class="chips">
+                <span class="chip">qiankun</span>
+                <span class="chip">Vue</span>
+                <span class="chip">JSX</span>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card__top">
+                <span class="card__cat">Registry</span>
+                <span class="card__status i18n" data-en="No Docker">零 Docker</span>
+              </div>
+              <h4>Verdaccio 私有 npm 仓库</h4>
+              <p class="card__meta"><span>Verdaccio 6</span><span>Node.js</span><span>npm</span></p>
+              <p class="tldr">
+                <b>TL;DR</b>
+                <span data-lang="zh">不依赖 Docker 的 Verdaccio 6 私有 npm 仓库教学项目：从零跑通本地发包、安装与版本管理，配上完整的验证步骤。</span>
+                <span data-lang="en">A Docker-free Verdaccio 6 teaching project: set up a local private npm registry from scratch, then publish, install, and manage versions with verification steps.</span>
+              </p>
+              <div class="chips">
+                <span class="chip">Verdaccio 6</span>
+                <span class="chip">npm</span>
+                <span class="chip">Node.js</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- group: full-stack -->
+        <div class="group reveal">
+          <div class="group-head">
+            <h3 class="i18n" data-en="Full-stack Learning">全栈教学</h3>
+            <span class="group-count i18n" data-en="1 work">1 项</span>
+            <span class="group-note i18n" data-en="Staged · documented · verifiable">分阶段 · 有文档 · 可验证</span>
+          </div>
+          <div class="project-grid">
+            <article class="card">
+              <div class="card__top">
+                <span class="card__cat">Full-stack</span>
+                <span class="card__status card__status--wip i18n" data-en="In progress">推进中</span>
+              </div>
+              <h4>ai-login</h4>
+              <p class="card__meta"><span>NestJS</span><span>React</span><span>TypeScript</span></p>
+              <p class="tldr">
+                <b>TL;DR</b>
+                <span data-lang="zh">NestJS + React 渐进式教学项目：每一阶段一个 git tag，配 docs/stage-NN.md、理论讲解、验证步骤与 README 排障指南。</span>
+                <span data-lang="en">A progressive NestJS + React teaching project: one git tag per stage, with docs/stage-NN.md, theory notes, verification steps, and a README troubleshooting guide.</span>
+              </p>
+              <div class="chips">
+                <span class="chip">NestJS</span>
+                <span class="chip">React</span>
+                <span class="chip">TypeScript</span>
+                <span class="chip i18n" data-en="Staged git tags">分阶段 git tag</span>
+              </div>
+              <div class="card__links">
+                <a class="link-pill" href="https://gitee.com/renmingxin/study_ai_login_system" target="_blank"
+                  rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7M9 7h8v8" />
+                  </svg>
+                  Gitee
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- group: games -->
+        <div class="group reveal">
+          <div class="group-head">
+            <h3 class="i18n" data-en="Games &amp; Play">游戏与创意</h3>
+            <span class="group-count i18n" data-en="2 works">2 项</span>
+            <span class="group-note i18n" data-en="Pixel art · narrative · music">像素 · 叙事 · 音乐</span>
+          </div>
+          <div class="project-grid">
+            <article class="card">
+              <div class="card__top">
+                <span class="card__cat">Indie Game</span>
+                <span class="card__status card__status--wip i18n" data-en="Prototype">原型迭代</span>
+              </div>
+              <h4>回声小镇 · Echo Town</h4>
+              <p class="card__meta"><span>Cocos Creator 3.8.8</span><span>2D Pixel Art</span></p>
+              <p class="tldr">
+                <b>TL;DR</b>
+                <span data-lang="zh">星露谷式交互的 2D 像素风独立游戏：走近 NPC，单键触发对话、场景切换与音乐。明确不做种地玩法，专注叙事与氛围。</span>
+                <span data-lang="en">A 2D pixel-art indie game with Stardew-style interaction: walk up to an NPC, press one key to trigger dialogue, scene changes, and music. No farming — just story and atmosphere.</span>
+              </p>
+              <div class="chips">
+                <span class="chip">Cocos Creator 3.8.8</span>
+                <span class="chip">像素美术</span>
+                <span class="chip">单键交互</span>
+                <span class="chip">场景与音乐</span>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card__top">
+                <span class="card__cat">Narrative Demo</span>
+                <span class="card__status i18n" data-en="Playable">可运行</span>
+              </div>
+              <h4>mac 的成名之路</h4>
+              <p class="card__meta"><span>HTML5 Canvas</span><span>Pixel Narrative</span></p>
+              <p class="tldr">
+                <b>TL;DR</b>
+                <span data-lang="zh">以 rapper mac 为主角的像素风叙事 demo：NPC 触发回忆与音乐，双击 index.html 就能在 file:// 协议下直接运行。</span>
+                <span data-lang="en">A pixel-art narrative demo starring rapper Mac: NPCs trigger memories and music, and it runs straight from file:// by double-clicking index.html.</span>
+              </p>
+              <div class="chips">
+                <span class="chip">HTML5 Canvas</span>
+                <span class="chip">像素叙事</span>
+                <span class="chip">file:// 直开</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- group: automation -->
+        <div class="group reveal">
+          <div class="group-head">
+            <h3 class="i18n" data-en="Automation &amp; This Site">自动化与本站</h3>
+            <span class="group-count i18n" data-en="2 works">2 项</span>
+            <span class="group-note i18n" data-en="Let the machines do the repetitive part">重复的事交给机器</span>
+          </div>
+          <div class="project-grid">
+            <article class="card">
+              <div class="card__top">
+                <span class="card__cat">Automation</span>
+                <span class="card__status i18n" data-en="Trading hours only">仅交易时段</span>
+              </div>
+              <h4>大类资产每日研判</h4>
+              <p class="card__meta"><span>Scheduled Task</span><span>Daily Briefing</span></p>
+              <p class="tldr">
+                <b>TL;DR</b>
+                <span data-lang="zh">只在 A 股交易时段（9:30–15:00）运行的投资分析任务：结合宏观政策与地缘事件，研判 A 股、债、金与海外大类资产并推送日报。</span>
+                <span data-lang="en">An investment-analysis task that only runs during A-share trading hours (9:30–15:00): weighing macro policy and geopolitics to brief on equities, bonds, gold, and overseas markets.</span>
+              </p>
+              <div class="chips">
+                <span class="chip">定时任务</span>
+                <span class="chip">宏观跟踪</span>
+                <span class="chip">日报推送</span>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card__top">
+                <span class="card__cat">Web</span>
+                <span class="card__status i18n" data-en="Online">在线</span>
+              </div>
+              <h4>renmx.github.io</h4>
+              <p class="card__meta"><span>HTML</span><span>CSS</span><span>Vanilla JS</span></p>
+              <p class="tldr">
+                <b>TL;DR</b>
+                <span data-lang="zh">就是这个页面：手写的零依赖静态站点，中英双语切换、像素头像与轻量星空背景，GitHub Pages 直接托管。</span>
+                <span data-lang="en">This very page: a hand-written zero-dependency static site with bilingual toggle, a pixel portrait, and a light starry sky — served straight from GitHub Pages.</span>
+              </p>
+              <div class="chips">
+                <span class="chip">Zero Dependency</span>
+                <span class="chip">中英双语</span>
+                <span class="chip">GitHub Pages</span>
+              </div>
+              <div class="card__links">
+                <a class="link-pill" href="https://github.com/renmingxin/renmx.github.io" target="_blank"
+                  rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7M9 7h8v8" />
+                  </svg>
+                  GitHub
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== Toolbox ============================== -->
+      <section id="toolbox" class="section" aria-labelledby="toolbox-title">
+        <div class="section-head reveal">
+          <span class="section-index">04</span>
+          <h2 id="toolbox-title" class="i18n" data-en="Toolbox">工具箱</h2>
+          <span class="section-lede i18n" data-en="What I reach for every day">每天在用的东西</span>
+        </div>
+
+        <div class="tool-grid">
+          <div class="tool reveal">
+            <div class="tool__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16" />
+              </svg>
+            </div>
+            <h3 class="i18n" data-en="Front-end">前端</h3>
+            <p class="i18n" data-en="Interfaces &amp; micro-frontends">界面与微前端</p>
+            <div class="chips">
+              <span class="chip">React</span>
+              <span class="chip">Vue</span>
+              <span class="chip">TypeScript</span>
+              <span class="chip">Vite</span>
+              <span class="chip">Module Federation</span>
+              <span class="chip">qiankun</span>
+            </div>
+          </div>
+
+          <div class="tool reveal">
+            <div class="tool__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="7" rx="2" />
+                <rect x="3" y="13" width="18" height="7" rx="2" />
+                <path d="M7 7.5h.01M7 16.5h.01M11 7.5h5M11 16.5h5" />
+              </svg>
+            </div>
+            <h3 class="i18n" data-en="Back-end">后端</h3>
+            <p class="i18n" data-en="Services &amp; APIs">服务与接口</p>
+            <div class="chips">
+              <span class="chip">Node.js</span>
+              <span class="chip">NestJS</span>
+              <span class="chip">TypeScript</span>
+              <span class="chip"><span data-lang="zh">FastAPI（在学）</span><span data-lang="en">FastAPI (learning)</span></span>
+            </div>
+          </div>
+
+          <div class="tool reveal">
+            <div class="tool__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="10" rx="5" />
+                <path d="M7 10v4M5 12h4M15.5 11h.01M18 13.5h.01" />
+              </svg>
+            </div>
+            <h3 class="i18n" data-en="Creative">创作与游戏</h3>
+            <p class="i18n" data-en="Games &amp; pixels">游戏与像素</p>
+            <div class="chips">
+              <span class="chip">Cocos Creator 3.8.8</span>
+              <span class="chip">HTML5 Canvas</span>
+              <span class="chip">像素美术</span>
+              <span class="chip">叙事设计</span>
+            </div>
+          </div>
+
+          <div class="tool reveal">
+            <div class="tool__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8" />
+              </svg>
+            </div>
+            <h3 class="i18n" data-en="Workflow">工作流</h3>
+            <p class="i18n" data-en="Tools that think with me">帮我想事情的家伙</p>
+            <div class="chips">
+              <span class="chip">AI Coding</span>
+              <span class="chip">Agent Skills</span>
+              <span class="chip">自动化任务</span>
+              <span class="chip">Git 分阶段交付</span>
+              <span class="chip">Verdaccio</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== Writing ============================== -->
+      <section id="writing" class="section" aria-labelledby="writing-title">
+        <div class="section-head reveal">
+          <span class="section-index">05</span>
+          <h2 id="writing-title" class="i18n" data-en="Writing">写作</h2>
+          <span class="section-lede i18n" data-en="Notes on the way">边做边记</span>
+        </div>
+
+        <div class="writing">
+          <div class="note-card reveal">
+            <h3>
+              <span class="i18n" data-en="Tech Notes">技术笔记</span>
+              <span class="pill-status i18n" data-en="In progress">整理中</span>
+            </h3>
+            <p>
+              <span data-lang="zh">技术文章整理中。先把项目里踩过的坑，写成能直接复用的东西。</span>
+              <span data-lang="en">Tech notes are being organized — turning lessons from side projects into write-ups you can reuse directly.</span>
+            </p>
+            <p style="margin-bottom:0;color:var(--faint);font-size:13.5px;">
+              <span data-lang="zh">新文章筹备中，敬请期待。</span>
+              <span data-lang="en">New posts coming soon.</span>
+            </p>
+          </div>
+
+          <div class="note-card reveal">
+            <h3 class="i18n" data-en="On the workbench">计划中的主题</h3>
+            <ul class="topic-list">
+              <li>
+                <span class="num">01</span>
+                <span data-lang="zh">工作流画布引擎：架构、布局算法与节点-边数据结构</span>
+                <span data-lang="en">Workflow canvas engine: architecture, layout algorithms, and node–edge data structures</span>
+              </li>
+              <li>
+                <span class="num">02</span>
+                <span data-lang="zh">微前端工程化：Module Federation、qiankun 与私有 npm 仓库</span>
+                <span data-lang="en">Micro-frontend engineering: Module Federation, qiankun, and a private npm registry</span>
+              </li>
+              <li>
+                <span class="num">03</span>
+                <span data-lang="zh">AI coding 工作流：Agent Skills 与自动化实践</span>
+                <span data-lang="en">AI-coding workflow: Agent Skills and automation in practice</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== Contact ============================== -->
+      <section id="contact" class="contact" aria-labelledby="contact-title">
+        <div class="contact__card reveal">
+          <h2 id="contact-title">
+            <span data-lang="zh">聊聊技术，或者一起做点东西。</span>
+            <span data-lang="en">Let's talk tech, or build something together.</span>
+          </h2>
+          <p>
+            <span data-lang="zh">对 BPM 工作流、微前端、AI coding 或者像素游戏感兴趣，都欢迎来信。我会在看到的尽快回复。</span>
+            <span data-lang="en">Whether it's BPM workflows, micro-frontends, AI coding, or pixel games — feel free to drop me a line. I'll reply as soon as I see it.</span>
+          </p>
+          <div class="contact__actions">
+            <a class="btn btn--solid" href="mailto:916586942@qq.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3.5 7 8.5 6.5L20.5 7" />
+              </svg>
+              916586942@qq.com
+            </a>
+            <a class="btn btn--ghost" href="https://github.com/renmingxin" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.4 5 18.4 5.3 18.4 5.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .4.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z" />
+              </svg>
+              GitHub
+            </a>
+            <a class="btn btn--ghost" href="https://gitee.com/renmingxin" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
+                <path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16" />
+              </svg>
+              Gitee
+            </a>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <span>© <span id="year">2026</span> 任明鑫 · Mingxin Ren ·
+            <span class="i18n" data-en="hand-built with pixels and code">用像素与代码手搭的小站</span>
+          </span>
+          <span class="site-footer__links">
+            <a href="https://github.com/renmingxin" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://gitee.com/renmingxin" target="_blank" rel="noopener noreferrer">Gitee</a>
+            <a href="mailto:916586942@qq.com">Email</a>
+            <a href="#about" class="i18n" data-en="Back to top ↑">回到顶部 ↑</a>
+          </span>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="assets/js/main.js"></script>
 </body>
 
 </html>

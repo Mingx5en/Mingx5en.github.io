@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-label="Pixel portrait of Mingxin Ren">
+  <!-- sky -->
+  <rect width="16" height="16" fill="#d6e6f5"/>
+  <rect y="11" width="16" height="5" fill="#c4d9ee"/>
+  <!-- pixel stars -->
+  <rect x="2" y="2" width="1" height="1" fill="#ffffff"/>
+  <rect x="13" y="3" width="1" height="1" fill="#ffffff"/>
+  <rect x="1" y="8" width="1" height="1" fill="#ffffff"/>
+  <rect x="14" y="9" width="1" height="1" fill="#ffffff"/>
+  <rect x="3" y="10" width="1" height="1" fill="#ffffff" opacity=".7"/>
+  <!-- shoulders / jacket -->
+  <rect x="3" y="13" width="10" height="3" fill="#204967"/>
+  <rect x="4" y="12" width="8" height="1" fill="#204967"/>
+  <rect x="5" y="14" width="6" height="2" fill="#16364f"/>
+  <!-- collar -->
+  <rect x="7" y="12" width="2" height="3" fill="#eef4f9"/>
+  <!-- neck -->
+  <rect x="7" y="11" width="2" height="1" fill="#dfa983"/>
+  <!-- neck shadow -->
+  <rect x="7" y="10" width="2" height="1" fill="#d99a72"/>
+  <!-- face -->
+  <rect x="5" y="5" width="6" height="6" fill="#f4cdaa"/>
+  <rect x="5" y="5" width="1" height="1" fill="#f4cdaa"/>
+  <!-- ears -->
+  <rect x="4" y="7" width="1" height="2" fill="#f4cdaa"/>
+  <rect x="11" y="7" width="1" height="2" fill="#f4cdaa"/>
+  <!-- hair -->
+  <rect x="5" y="2" width="6" height="1" fill="#2b2f3a"/>
+  <rect x="4" y="3" width="8" height="2" fill="#2b2f3a"/>
+  <rect x="4" y="5" width="1" height="2" fill="#2b2f3a"/>
+  <rect x="11" y="5" width="1" height="2" fill="#2b2f3a"/>
+  <rect x="5" y="4" width="1" height="1" fill="#2b2f3a"/>
+  <rect x="10" y="4" width="1" height="1" fill="#2b2f3a"/>
+  <rect x="6" y="3" width="2" height="1" fill="#3d4452"/>
+  <!-- eyes -->
+  <rect x="6" y="7" width="1" height="1" fill="#1b293a"/>
+  <rect x="9" y="7" width="1" height="1" fill="#1b293a"/>
+  <!-- blush -->
+  <rect x="5" y="8" width="1" height="1" fill="#ecb08c"/>
+  <rect x="10" y="8" width="1" height="1" fill="#ecb08c"/>
+  <!-- mouth -->
+  <rect x="7" y="9" width="2" height="1" fill="#b96a55"/>
+</svg>
