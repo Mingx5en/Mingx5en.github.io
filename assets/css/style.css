@@ -14,7 +14,7 @@
   --line: #e1e5e9;
   --line-strong: #cfd8e0;
   --soft: #f7f9fb;
-  --card: rgba(255, 255, 255, .72);
+  --card: rgba(255, 255, 255, .88);
   --white: #ffffff;
 
   --font-sans: "Outfit", "Segoe UI", "PingFang SC", "Hiragino Sans GB",
@@ -57,11 +57,10 @@ body {
   font-size: 16px;
   line-height: 1.65;
   color: var(--ink);
-  background:
-    radial-gradient(900px 520px at 88% -8%, rgba(173, 208, 238, .58), transparent 68%),
-    radial-gradient(760px 480px at -6% 14%, rgba(206, 224, 243, .62), transparent 70%),
-    linear-gradient(180deg, #f8fbfe 0%, #f3f8fc 42%, #fbfcfd 100%);
-  background-attachment: fixed;
+  /* White base plate: the interactive sky sits at z-index -1 and is washed
+     out by the white body + its low opacity, giving the misty ("灰蒙蒙") look. */
+  background-color: #fff;
+  isolation: isolate;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -72,7 +71,8 @@ body {
 .profile-orbit {
   position: fixed;
   inset: 0;
-  z-index: 0;
+  /* True bottom layer: under the body content, above the white base plate. */
+  z-index: -1;
   pointer-events: none;
 }
 
