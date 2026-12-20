@@ -21,7 +21,12 @@
 │   └── img/
 │       ├── avatar.svg    # 16×16 像素头像（可替换成自己的照片）
 │       ├── wechat-qr.jpg # 微信二维码弹窗原图
-│       └── favicon.svg   # 站点图标
+│       ├── favicon.svg   # 站点图标
+│       └── logos/        # 经历区公司与学校标识（本地化，离线可用）
+│           ├── seeyon-mark.svg  # 致远互联（官网 SVG 裁出图形标）
+│           ├── kaiya-mark.png   # 西南凯亚 / 中国航信标识（官方透明 PNG 裁切）
+│           ├── youjia.png       # 天上友嘉官方标识
+│           └── swust.svg        # 西南科技大学校徽（统一为主题蓝）
 └── README.md
 ```
 
@@ -31,7 +36,8 @@
 
 - 原始实现是 10 个 ES Module（`assets/js/orbit/*.js`），已打包为单个经典脚本 `scene.bundle.js`，因此 `file://` 双击打开也能运行。
 - 页面顶部 `.profile-orbit` 即场景容器；`nav-tools` 里的圆形按钮为 **暂停 / 播放** 与 **全屏欣赏**（全屏模式下可拖动地球旋转，支持方向键）。
-- 内容区（中间阅读栏）通过 CSS `mask-image` 淡化到约 14%，两侧留白处完整显示；`prefers-reduced-motion` 下默认暂停。
+- 内容区（中间阅读栏）通过 CSS `mask-image` 淡化到约 14%，两侧留白处完整显示。
+- 默认始终自动播放（即使系统开启「减少动态效果」也不会静音/暂停，暂停按钮仍可手动停）；`requestAnimationFrame` 被节流或挂起时（后台标签、内嵌预览、省电模式）有 100ms 定时兜底驱动。
 - 想换回纯色背景：删掉 `index.html` 顶部的 `.profile-orbit` 整块和底部的 `scene.bundle.js` 引用，再移除 `style.css` 中 `interactive sky scene` 那一段即可。
 
 ## 页面栏目
@@ -40,7 +46,7 @@
 |---|---|---|
 | 关于 | `#about` | 头衔、简介、社交链接、详细个人介绍（中英双份） |
 | 动态 | `#news` | 近期更新与三段任职时间线 |
-| 经历 | `#experience` | 致远互联 / 西南凯亚 / 天上友嘉 + 西南科技大学 |
+| 经历 | `#experience` | 致远互联 / 西南凯亚 / 天上友嘉 + 西南科技大学，左侧公司 logo 时间轴（桌面 72px、移动端 48px 图标 + 竖向导轨） |
 | 项目 | `#projects` | 工作流引擎（核心大卡）、工程化与组件库、可视化与行业系统、个人项目与教学 |
 | 技能 | `#toolbox` | 8 张能力卡：语言基础、框架、构建工程化、架构与微前端、BFF、可视化与跨端、AI Agent、AI 编程 |
 | 成果 | `#results` | 8 个量化结果（延迟、弹窗响应、首屏、体积、交付周期、组件数等） |
@@ -54,6 +60,15 @@
 - 支持点击遮罩、右上角关闭按钮或按 `Esc` 关闭；中英文标题同步切换。
 - 图片路径直接写在 `<dialog id="wechat-dialog">` 里，换二维码只需覆盖 `assets/img/wechat-qr.jpg` 这张图；没有 JS 时链接会直接打开二维码图片作为降级。
 - GitHub 链接统一为 `https://github.com/Mingx5en`（Hero、联系卡、页脚及文档内均已同步）。
+
+## 排版参考（经历 / 移动端）
+
+经历区参考 [wd7ang.github.io](https://wd7ang.github.io/) 的 time-line 与 publications 版式做了适配：
+
+- 左侧统一 72px 圆角 logo 磁贴 + 渐变竖向导轨，卡片顶部圆点连线；卡片背景 `rgba(255,255,255,.86)`、14px 圆角。
+- 项目分组标题采用「标题 + 计数 + 右侧延伸细线 + 备注」的 publications 分类标题排法（`.group-head::after`）。
+- 移动端（`≤680px` 断点）参照原站压缩：logo 缩到 48px、卡片内边距 14–16px、时间挪到卡片底部、分组备注换行、项目卡片与成果卡收紧并取消多余横向空隙；390px 实测无横向溢出。
+- 新增公司：复制 `#experience` 的 `article.xp` 整块，替换 `.xp__mark img` 的 `src` 与文案即可；logo 素材都在 `assets/img/logos/`。
 
 ## 本地预览
 

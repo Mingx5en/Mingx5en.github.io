@@ -2338,12 +2338,15 @@ function start(stage) {
   viewer.setAttribute('aria-label', stage.getAttribute('aria-label'));
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let sky, earth;
-  let paused = motion.matches;
+  /* Autoplay by default: even when the OS/Chrome reports prefers-reduced-motion,
+     the sky stays alive on the homepage; the pause button still lets visitors stop it. */
+  let paused = false;
   let time = 0;
   const receive = createReceiver();
   let visit, placement;
   let nextVisit = paused ? 0 : .65 + Math.random() * 1.15;
   let frame = 0, last = 0;
+  let lastFrameAt = 0, lastAuto = 0;
   let turn = 0, drag = null;
   let width, height, layout;
 
@@ -2399,6 +2402,7 @@ function start(stage) {
 
   function tick(now) {
     frame = requestAnimationFrame(tick);
+    lastFrameAt = performance.now();
     if (!last) last = now;
     const elapsed = now - last;
     if (elapsed < 1000 / (viewer.open ? 30 : 24) - .5) return;
@@ -2466,14 +2470,22 @@ function start(stage) {
     expand.focus({ preventScroll: true });
   });
 
-  motion.addEventListener('change', () => {
-    paused = motion.matches;
-    update();
-  });
   document.addEventListener('visibilitychange', () => {
     update();
     if (!document.hidden) draw();
   });
+  /* Fallback driver: some environments (background tabs, embedded previews,
+     power-saving modes) throttle or suspend requestAnimationFrame. If no frame
+     has arrived for a while while the page is visible, keep the sky alive. */
+  setInterval(() => {
+    if (paused || document.hidden || !layout) return;
+    const now = performance.now();
+    if (now - lastFrameAt < 400) { lastAuto = now; return; }
+    const dt = lastAuto ? Math.min(.1, (now - lastAuto) / 1000) : 1 / 24;
+    lastAuto = now;
+    time += dt;
+    draw();
+  }, 100);
   new ResizeObserver(resize).observe(stage);
   update();
   placeControls();
