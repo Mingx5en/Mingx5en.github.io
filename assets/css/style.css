@@ -1441,6 +1441,122 @@ section {
 }
 
 /* ==========================================================================
+   WeChat QR dialog
+   ========================================================================== */
+
+.wechat-dialog {
+  width: min(352px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 32px 80px -24px rgba(16, 42, 67, .5);
+  overflow: hidden;
+}
+
+.wechat-dialog::backdrop {
+  background: rgba(17, 35, 54, .48);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.wechat-dialog[open] {
+  animation: wechat-dialog-in .24s var(--ease);
+}
+
+@keyframes wechat-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.wechat-dialog__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 16px 12px 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.wechat-dialog__head strong {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+.wechat-dialog__head span {
+  display: block;
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--faint);
+}
+
+.wechat-dialog__close {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color .2s var(--ease), border-color .2s var(--ease),
+    background-color .2s var(--ease);
+}
+
+.wechat-dialog__close:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--soft);
+}
+
+.wechat-dialog__close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.wechat-dialog__close svg {
+  width: 15px;
+  height: 15px;
+}
+
+.wechat-dialog__body {
+  margin: 0;
+  padding: 14px 22px 20px;
+  text-align: center;
+}
+
+.wechat-dialog__body img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.wechat-dialog__body figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--faint);
+}
+
+/* ==========================================================================
    Reveal on scroll
    ========================================================================== */
 

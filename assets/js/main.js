@@ -4,6 +4,7 @@
    2. scroll reveal
    3. scroll-spy navigation
    4. mobile menu toggle
+   5. WeChat QR dialog
    ========================================================================== */
 (function () {
   'use strict';
@@ -168,7 +169,34 @@
   }
 
   /* ---------------------------------------------------------------------- */
-  /* 5. Footer year                                                         */
+  /* 5. WeChat QR dialog                                                     */
+  /* ---------------------------------------------------------------------- */
+  var wechatDialog = document.getElementById('wechat-dialog');
+  var wechatOpeners = document.querySelectorAll('[data-open-wechat]');
+
+  if (wechatDialog && typeof wechatDialog.showModal === 'function') {
+    wechatOpeners.forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (!wechatDialog.open) wechatDialog.showModal();
+      });
+    });
+
+    var wechatClose = wechatDialog.querySelector('[data-close-wechat]');
+    if (wechatClose) {
+      wechatClose.addEventListener('click', function () {
+        wechatDialog.close();
+      });
+    }
+
+    // Click on the backdrop (the dialog element itself) closes it.
+    wechatDialog.addEventListener('click', function (e) {
+      if (e.target === wechatDialog) wechatDialog.close();
+    });
+  }
+
+  /* ---------------------------------------------------------------------- */
+  /* 6. Footer year                                                         */
   /* ---------------------------------------------------------------------- */
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());

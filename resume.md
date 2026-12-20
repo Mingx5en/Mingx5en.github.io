@@ -1,7 +1,7 @@
 # 任明鑫 · 高级前端工程师
 
 > 8 年前端经验 · React / Vue 双栈 · BPM 工作流引擎 · 工程化 · AI Agent 工程化
-> 邮箱：916586942@qq.com · GitHub：https://github.com/renmingxin · Gitee：https://gitee.com/renmingxin
+> 邮箱：916586942@qq.com · GitHub：https://github.com/Mingx5en · Gitee：https://gitee.com/renmingxin
 
 ## 个人优势
 
@@ -83,4 +83,4 @@ WebSocket 长连接秒级监控节点、进程、内存与函数耗时；心跳�
 - **ai-login**：NestJS + React 渐进式教学项目，分阶段 git tag + docs/stage-NN.md。https://gitee.com/renmingxin/study_ai_login_system
 - **回声小镇 Echo Town**：Cocos Creator 3.8.8，2D 像素风独立游戏；走近 NPC，单键触发对话、场景切换与音乐；不做种地。
 - **mac 的成名之路**：HTML5 Canvas 像素风叙事 demo，双击 index.html 在 file:// 下即可运行。
-- **个人主页**：https://github.com/renmingxin/renmx.github.io
+- **个人主页**：https://github.com/Mingx5en/renmx.github.io

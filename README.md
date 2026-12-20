@@ -14,12 +14,13 @@
 ├── assets/
 │   ├── css/style.css     # 全部样式：配色变量、布局、响应式、打印
 │   ├── js/
-│   │   ├── main.js       # 中英切换 / 滚动出现 / 导航高亮 / 移动菜单
+│   │   ├── main.js       # 中英切换 / 滚动出现 / 导航高亮 / 移动菜单 / 微信二维码弹窗
 │   │   └── orbit/
 │   │       ├── scene.bundle.js      # 互动星空 + 像素浮岛动态背景（单文件打包版）
 │   │       └── LICENSE-WowPage.txt  # 原作者 MIT 许可证
 │   └── img/
 │       ├── avatar.svg    # 16×16 像素头像（可替换成自己的照片）
+│       ├── wechat-qr.jpg # 微信二维码弹窗原图
 │       └── favicon.svg   # 站点图标
 └── README.md
 ```
@@ -43,9 +44,16 @@
 | 项目 | `#projects` | 工作流引擎（核心大卡）、工程化与组件库、可视化与行业系统、个人项目与教学 |
 | 技能 | `#toolbox` | 8 张能力卡：语言基础、框架、构建工程化、架构与微前端、BFF、可视化与跨端、AI Agent、AI 编程 |
 | 成果 | `#results` | 8 个量化结果（延迟、弹窗响应、首屏、体积、交付周期、组件数等） |
-| 联系 | `#contact` | 邮箱、GitHub、Gitee |
+| 联系 | `#contact` | 邮箱、GitHub、Gitee、微信 |
 
-> 简历中的手机号与年龄/性别未放到公开页面，仅保留邮箱与 GitHub / Gitee；需要的话在 `.profile-links` 增加一个链接即可。
+> 简历中的手机号与年龄/性别未放到公开页面，仅保留邮箱与 GitHub / Gitee / 微信。
+
+## 微信二维码弹窗
+
+- 关于区社交链接里的「微信」和底部联系卡的「微信」按钮会打开原生 `<dialog>` 弹窗，展示 `assets/img/wechat-qr.jpg`（微信昵称：一切都好）。
+- 支持点击遮罩、右上角关闭按钮或按 `Esc` 关闭；中英文标题同步切换。
+- 图片路径直接写在 `<dialog id="wechat-dialog">` 里，换二维码只需覆盖 `assets/img/wechat-qr.jpg` 这张图；没有 JS 时链接会直接打开二维码图片作为降级。
+- GitHub 链接统一为 `https://github.com/Mingx5en`（Hero、联系卡、页脚及文档内均已同步）。
 
 ## 本地预览
 
@@ -77,6 +85,6 @@ python -m http.server 8080
 
 ## 部署
 
-仓库已关联 `origin`（`github.com/renmingxin/renmx.github.io`）。推送 `main` 分支后，在仓库 **Settings → Pages → Build and deployment** 选择 **Deploy from a branch**，分支选 `main`、目录 `/ (root)` 即可。
+页面上的 GitHub 链接已统一指向 `github.com/Mingx5en`；本地 `origin` 目前仍记录为 `github.com/renmingxin/renmx.github.io`（若账号改名，GitHub 会自动重定向；需要的话可自行执行 `git remote set-url origin https://github.com/Mingx5en/renmx.github.io.git`）。推送 `main` 分支后，在仓库 **Settings → Pages → Build and deployment** 选择 **Deploy from a branch**，分支选 `main`、目录 `/ (root)` 即可。
 
 站点内所有资源、锚点均使用相对路径，部署在用户根站或项目子路径下都能直接工作。
