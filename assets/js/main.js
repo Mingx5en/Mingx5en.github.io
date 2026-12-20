@@ -16,8 +16,8 @@
   /* 1. Language switch                                                     */
   /* ---------------------------------------------------------------------- */
   var TITLES = {
-    zh: '任明鑫 · Mingxin Ren — 用代码与像素搭东西的前端工程师',
-    en: 'Mingxin Ren · 任明鑫 — Front-end engineer building things with code and pixels'
+    zh: '任明鑫 · Mingxin Ren — 高级前端工程师 · BPM 工作流引擎 & AI Agent 工程化',
+    en: 'Mingxin Ren · 任明鑫 — Senior Front-end Engineer · BPM Workflow Engine & AI Agents'
   };
 
   function setLang(lang) {

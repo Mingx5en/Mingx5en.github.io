@@ -1,14 +1,16 @@
 # renmx.github.io
 
-任明鑫（Mingxin Ren / renmx）的个人主页 —— 零依赖纯静态站点，中英双语，部署在 GitHub Pages。
+任明鑫（Mingxin Ren / renmx）的个人简历主页 —— 零依赖纯静态站点，中英双语，部署在 GitHub Pages。
 
-> 版式参考了 [wd7ang.github.io](https://wd7ang.github.io/)（[WowPage](https://github.com/WD7ang/WowPage)）的学术主页气质：浅色天光背景、深蓝标题、分组卡片与时间线；未使用 Jekyll，全部用原生 HTML / CSS / JS 重写。
+> 内容依据 `任明鑫的简历.pdf` 整理：8 年前端（游戏 → 民航 → OA），React / Vue 双栈，现任致远互联高级前端工程师，主导 V8 平台 BPM 工作流引擎前端架构。
+> 版式参考 [wd7ang.github.io](https://wd7ang.github.io/)（[WowPage](https://github.com/WD7ang/WowPage)）的学术主页气质：浅色天光背景、深蓝标题、分组卡片与时间线；未使用 Jekyll，全部用原生 HTML / CSS / JS 重写。
 
 ## 文件结构
 
 ```
 .
 ├── index.html            # 全部页面内容（单页）
+├── resume.md             # 整理后的纯文本简历（Markdown，便于二次编辑）
 ├── assets/
 │   ├── css/style.css     # 全部样式：配色变量、布局、响应式、打印
 │   ├── js/main.js        # 中英切换 / 星空背景 / 滚动出现 / 导航高亮 / 移动菜单
@@ -17,6 +19,20 @@
 │       └── favicon.svg   # 站点图标
 └── README.md
 ```
+
+## 页面栏目
+
+| 栏目 | 锚点 | 内容 |
+|---|---|---|
+| 关于 | `#about` | 头衔、简介、社交链接、详细个人介绍（中英双份） |
+| 动态 | `#news` | 近期更新与三段任职时间线 |
+| 经历 | `#experience` | 致远互联 / 西南凯亚 / 天上友嘉 + 西南科技大学 |
+| 项目 | `#projects` | 工作流引擎（核心大卡）、工程化与组件库、可视化与行业系统、个人项目与教学 |
+| 技能 | `#toolbox` | 8 张能力卡：语言基础、框架、构建工程化、架构与微前端、BFF、可视化与跨端、AI Agent、AI 编程 |
+| 成果 | `#results` | 8 个量化结果（延迟、弹窗响应、首屏、体积、交付周期、组件数等） |
+| 联系 | `#contact` | 邮箱、GitHub、Gitee |
+
+> 简历中的手机号与年龄/性别未放到公开页面，仅保留邮箱与 GitHub / Gitee；需要的话在 `.profile-links` 增加一个链接即可。
 
 ## 本地预览
 
@@ -31,20 +47,20 @@ python -m http.server 8080
 
 | 想改的东西 | 改哪里 |
 |---|---|
-| 姓名、简介、社交链接、报价语 | `index.html` 里 `#about` 的 `.hero` 区域 |
+| 姓名、头衔、简介、社交链接 | `index.html` 里 `#about` 的 `.hero` 区域 |
 | 详细个人介绍（中 / 英各一份） | `.bio-card` 里的 `[data-lang="zh"]` / `[data-lang="en"]` |
 | 动态（News） | `#news` 的 `.news-list` |
-| 经历（Experience） | `#experience` 的 `.xp` 块（复制整块即可加一条） |
-| 项目卡片（按分组） | `#projects` 的 `.group` → `.card` |
-| 工具箱 / 写作 / 联系 | `#toolbox` / `#writing` / `#contact` |
+| 经历 / 教育背景 | `#experience` 的 `.xp` 块（复制整块即可加一条） |
+| 项目卡片（按分组） | `#projects` 的 `.group` → `.card`；条目用 `<ul class="points">`，重点数字用 `<em>` |
+| 技能 / 代表成果 / 联系 | `#toolbox` / `#results` / `#contact` |
 | 配色、间距、圆角 | `assets/css/style.css` 顶部 `:root` 变量 |
 | 头像 | 替换 `assets/img/avatar.svg`（或改成 `avatar.jpg` 并同步 `index.html` 的 `src`） |
 
 ### 双语规则
 
-- 短标签：`<span class="i18n" data-en="English text">中文文本</span>`，JS 负责替换 `textContent`。
+- 短标签：`<span class="i18n" data-en="English text">中文文本</span>`，JS 负责替换 `textContent`（此元素内不能嵌套其它标签）。
 - 含链接 / 加粗等富文本的段落：写两份，用 `data-lang="zh"` 和 `data-lang="en"` 包起来，CSS 根据 `<html lang>` 切换显示。
-- 语言选择存进 `localStorage`（键 `rmx-lang`），刷新后保持。
+- 语言选择存进 `localStorage`（键 `rmx-lang`）；URL 加 `?lang=en` 可直接以英文打开。
 
 ## 部署
 
