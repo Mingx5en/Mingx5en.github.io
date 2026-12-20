@@ -13,12 +13,25 @@
 ├── resume.md             # 整理后的纯文本简历（Markdown，便于二次编辑）
 ├── assets/
 │   ├── css/style.css     # 全部样式：配色变量、布局、响应式、打印
-│   ├── js/main.js        # 中英切换 / 星空背景 / 滚动出现 / 导航高亮 / 移动菜单
+│   ├── js/
+│   │   ├── main.js       # 中英切换 / 滚动出现 / 导航高亮 / 移动菜单
+│   │   └── orbit/
+│   │       ├── scene.bundle.js      # 互动星空 + 像素浮岛动态背景（单文件打包版）
+│   │       └── LICENSE-WowPage.txt  # 原作者 MIT 许可证
 │   └── img/
 │       ├── avatar.svg    # 16×16 像素头像（可替换成自己的照片）
 │       └── favicon.svg   # 站点图标
 └── README.md
 ```
+
+## 动态背景（互动星空）
+
+背景参考并移植自 [wd7ang.github.io](https://wd7ang.github.io/) 的互动星空场景（WowPage，MIT License）：Canvas 实时绘制星空、行星、星系、像素浮岛（小人跳舞、帆船、动物、小飞机）以及周期访客飞船与对话框。
+
+- 原始实现是 10 个 ES Module（`assets/js/orbit/*.js`），已打包为单个经典脚本 `scene.bundle.js`，因此 `file://` 双击打开也能运行。
+- 页面顶部 `.profile-orbit` 即场景容器；`nav-tools` 里的圆形按钮为 **暂停 / 播放** 与 **全屏欣赏**（全屏模式下可拖动地球旋转，支持方向键）。
+- 内容区（中间阅读栏）通过 CSS `mask-image` 淡化到约 14%，两侧留白处完整显示；`prefers-reduced-motion` 下默认暂停。
+- 想换回纯色背景：删掉 `index.html` 顶部的 `.profile-orbit` 整块和底部的 `scene.bundle.js` 引用，再移除 `style.css` 中 `interactive sky scene` 那一段即可。
 
 ## 页面栏目
 

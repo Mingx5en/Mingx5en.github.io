@@ -1,16 +1,18 @@
 /* ==========================================================================
    renmx.github.io — interactions
    1. zh / en language switch
-   2. light starry-sky canvas
-   3. scroll reveal
-   4. scroll-spy navigation
-   5. mobile menu toggle
+   2. scroll reveal
+   3. scroll-spy navigation
+   4. mobile menu toggle
    ========================================================================== */
 (function () {
   'use strict';
 
   var docEl = document.documentElement;
   docEl.classList.add('js');
+
+  var reduceMotion = !!(window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   /* ---------------------------------------------------------------------- */
   /* 1. Language switch                                                     */
@@ -69,156 +71,7 @@
   }
 
   /* ---------------------------------------------------------------------- */
-  /* 2. Starry sky                                                          */
-  /* ---------------------------------------------------------------------- */
-  var canvas = document.getElementById('sky');
-  var reduceMotion = window.matchMedia &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (canvas && canvas.getContext) {
-    var ctx = canvas.getContext('2d');
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var width = 0;
-    var height = 0;
-    var particles = [];
-    var crosses = [];
-    var pointer = { x: -9999, y: -9999 };
-    var rafId = null;
-
-    function rand(min, max) {
-      return min + Math.random() * (max - min);
-    }
-
-    function seed() {
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      var count = Math.max(26, Math.min(92, Math.round((width * height) / 24000)));
-      particles = [];
-      for (var i = 0; i < count; i++) {
-        var warm = Math.random() < 0.18;
-        particles.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          r: rand(0.55, 1.6),
-          base: rand(0.10, 0.34),
-          amp: rand(0.03, 0.10),
-          speed: rand(0.25, 0.9),
-          phase: Math.random() * Math.PI * 2,
-          vx: rand(-0.045, 0.045),
-          vy: rand(-0.035, 0.035),
-          color: warm ? '138, 52, 69' : '32, 73, 103'
-        });
-      }
-
-      crosses = [];
-      var crossCount = Math.max(3, Math.round(count / 14));
-      for (var j = 0; j < crossCount; j++) {
-        crosses.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          len: rand(2.6, 4.4),
-          base: rand(0.16, 0.30),
-          phase: Math.random() * Math.PI * 2,
-          speed: rand(0.15, 0.35)
-        });
-      }
-    }
-
-    function draw(time) {
-      var t = time / 1000;
-      ctx.clearRect(0, 0, width, height);
-
-      for (var c = 0; c < crosses.length; c++) {
-        var cr = crosses[c];
-        var ca = cr.base + Math.sin(t * cr.speed + cr.phase) * 0.07;
-        ctx.strokeStyle = 'rgba(32, 73, 103, ' + Math.max(0.04, ca).toFixed(3) + ')';
-        ctx.lineWidth = 0.8;
-        ctx.beginPath();
-        ctx.moveTo(cr.x - cr.len, cr.y);
-        ctx.lineTo(cr.x + cr.len, cr.y);
-        ctx.moveTo(cr.x, cr.y - cr.len);
-        ctx.lineTo(cr.x, cr.y + cr.len);
-        ctx.stroke();
-      }
-
-      for (var i = 0; i < particles.length; i++) {
-        var p = particles[i];
-        var alpha = p.base + Math.sin(t * p.speed + p.phase) * p.amp;
-
-        // gentle drift
-        p.x += p.vx;
-        p.y += p.vy;
-
-        // soft pointer repulsion (very subtle)
-        var dx = p.x - pointer.x;
-        var dy = p.y - pointer.y;
-        var dist2 = dx * dx + dy * dy;
-        if (dist2 < 14000 && dist2 > 0.01) {
-          var dist = Math.sqrt(dist2);
-          var push = (1 - dist / 118) * 0.35;
-          p.x += (dx / dist) * push;
-          p.y += (dy / dist) * push;
-        }
-
-        if (p.x < -6) p.x = width + 6;
-        if (p.x > width + 6) p.x = -6;
-        if (p.y < -6) p.y = height + 6;
-        if (p.y > height + 6) p.y = -6;
-
-        ctx.fillStyle = 'rgba(' + p.color + ', ' + Math.max(0.03, alpha).toFixed(3) + ')';
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    function loop(time) {
-      draw(time);
-      rafId = window.requestAnimationFrame(loop);
-    }
-
-    seed();
-    if (reduceMotion) {
-      draw(0);
-    } else {
-      rafId = window.requestAnimationFrame(loop);
-    }
-
-    var resizeTimer = null;
-    window.addEventListener('resize', function () {
-      window.clearTimeout(resizeTimer);
-      resizeTimer = window.setTimeout(function () {
-        seed();
-        if (reduceMotion) draw(0);
-      }, 160);
-    });
-
-    if (!reduceMotion) {
-      window.addEventListener('pointermove', function (e) {
-        pointer.x = e.clientX;
-        pointer.y = e.clientY;
-      }, { passive: true });
-      window.addEventListener('pointerleave', function () {
-        pointer.x = -9999;
-        pointer.y = -9999;
-      });
-      document.addEventListener('visibilitychange', function () {
-        if (document.hidden) {
-          if (rafId) window.cancelAnimationFrame(rafId);
-          rafId = null;
-        } else if (!rafId) {
-          rafId = window.requestAnimationFrame(loop);
-        }
-      });
-    }
-  }
-
-  /* ---------------------------------------------------------------------- */
-  /* 3. Scroll reveal                                                       */
+  /* 2. Scroll reveal                                                       */
   /* ---------------------------------------------------------------------- */
   var revealItems = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
   if ('IntersectionObserver' in window && !reduceMotion) {
@@ -236,7 +89,7 @@
   }
 
   /* ---------------------------------------------------------------------- */
-  /* 4. Scroll-spy navigation                                               */
+  /* 3. Scroll-spy navigation                                               */
   /* ---------------------------------------------------------------------- */
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('#site-nav a[href^="#"]'));
   var spySections = navLinks
@@ -276,7 +129,7 @@
   updateSpy();
 
   /* ---------------------------------------------------------------------- */
-  /* 5. Mobile menu                                                         */
+  /* 4. Mobile menu                                                         */
   /* ---------------------------------------------------------------------- */
   var navToggle = document.getElementById('nav-toggle');
   var siteNav = document.getElementById('site-nav');
@@ -310,12 +163,12 @@
     });
 
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 980) closeNav();
+      if (window.innerWidth > 1040) closeNav();
     });
   }
 
   /* ---------------------------------------------------------------------- */
-  /* 6. Footer year                                                         */
+  /* 5. Footer year                                                         */
   /* ---------------------------------------------------------------------- */
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());

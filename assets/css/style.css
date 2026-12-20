@@ -68,15 +68,164 @@ body {
   overflow-x: hidden;
 }
 
-/* ---------- decorative sky canvas ---------- */
-#sky {
+/* ---------- interactive sky scene (ported from wd7ang.github.io / WowPage) ---------- */
+.profile-orbit {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.profile-orbit canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(#f6f8fc, #deedfa 60%, #bbd7eb);
+}
+
+/* Keep the sky faint behind the reading column, vivid in the gutters. */
+body > .profile-orbit canvas {
+  opacity: var(--home-background-opacity, .14);
+  -webkit-mask-image: var(--orbit-mask, none);
+  mask-image: var(--orbit-mask, none);
+}
+
+@media (min-width: 1260px) {
+  body > .profile-orbit canvas {
+    --home-background-opacity: .68;
+    --orbit-mask: linear-gradient(90deg,
+      #000 calc(50% - 616px), #0003 calc(50% - 550px),
+      #0003 calc(50% + 550px), #000 calc(50% + 616px));
+  }
+}
+
+@media (max-width: 680px) {
+  body > .profile-orbit canvas {
+    --home-background-opacity: .28;
+    --orbit-mask: linear-gradient(#000 160px, #0007 336px);
+  }
+}
+
+.profile-orbit > button {
+  position: absolute;
+  pointer-events: auto;
+  transition: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.orbit-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.orbit-controls[hidden],
+.orbit-controls button[hidden] {
+  display: none;
+}
+
+.orbit-controls :is(.orbit-pause, .orbit-expand) {
+  position: static;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #476a892e;
+  background: #ffffffaa;
+  color: var(--accent);
+  cursor: pointer;
+  transition: background-color .2s var(--ease);
+}
+
+.orbit-controls :is(.orbit-pause, .orbit-expand):hover {
+  background: #e8f2fb;
+}
+
+.orbit-controls button:focus-visible,
+.profile-orbit > button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.orbit-controls svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.orbit-pause path:first-child {
+  stroke-width: 3;
+}
+
+.orbit-pause path:last-child {
+  fill: currentColor;
+}
+
+.orbit-controls button:not(.alternate) path:last-child,
+.orbit-controls button.alternate path:first-child {
+  display: none;
+}
+
+.orbit-viewer {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 0;
-  pointer-events: none;
-  opacity: .9;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #e6f1fa;
+}
+
+.orbit-viewer .profile-orbit {
+  position: absolute;
+  z-index: auto;
+}
+
+.orbit-viewer .orbit-earth {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.orbit-viewer .orbit-earth:active {
+  cursor: grabbing;
+}
+
+.orbit-viewer .orbit-earth:focus-visible {
+  background: #fff2;
+}
+
+.orbit-viewer .orbit-controls {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+}
+
+.orbit-viewer .orbit-controls :is(.orbit-pause, .orbit-expand) {
+  width: 34px;
+  height: 34px;
+}
+
+html:has(.orbit-viewer[open]) {
+  overflow: hidden;
 }
 
 .page-wrap {
@@ -1336,7 +1485,7 @@ html.js .reveal.is-visible {
   }
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1040px) {
   .nav-toggle {
     display: grid;
   }
@@ -1475,7 +1624,7 @@ html.js .reveal.is-visible {
 }
 
 @media print {
-  #sky,
+  .profile-orbit,
   .masthead,
   .contact__card .btn--ghost {
     display: none !important;
