@@ -80,7 +80,5 @@ WebSocket 长连接秒级监控节点、进程、内存与函数耗时；心跳�
 ## 个人项目
 
 - **微前端三件套**：Module Federation（Vite + React 18 + TS，5 阶段 git tag）、qiankun 对照实践、无 Docker 的 Verdaccio 6 私有 npm 仓库。
-- **ai-login**：NestJS + React 渐进式教学项目，分阶段 git tag + docs/stage-NN.md。https://gitee.com/renmingxin/study_ai_login_system
-- **回声小镇 Echo Town**：Cocos Creator 3.8.8，2D 像素风独立游戏；走近 NPC，单键触发对话、场景切换与音乐；不做种地。
 - **mac 的成名之路**：HTML5 Canvas 像素风叙事 demo，双击 index.html 在 file:// 下即可运行。
 - **个人主页**：https://github.com/Mingx5en/renmx.github.io
